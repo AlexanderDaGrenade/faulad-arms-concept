@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faulad Arms | Gun store website concept</title>
+<meta name="description" content="Interactive website concept for a licensed firearms dealer in Pakistan.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@property --e { syntax: "<number>"; inherits: true; initial-value: 0; }
+:root{
+  --bg:#efede8; --paper:#f8f7f4; --well:#e5e2db; --ink:#111214; --muted:#6c6f73; --line:#d9d5cd;
+  --accent:#ff4f1a; --accent-ink:#fff; --ok:#1f7a4d; --r:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* banner + header */
+.concept{background:var(--ink);color:#d8d6d0;font-size:12.5px;text-align:center;padding:8px 16px}
+.concept b{color:var(--accent);font-weight:600}
+header{position:sticky;top:0;z-index:40;background:rgba(239,237,232,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:var(--accent);font-style:normal;font-family:var(--mono);font-size:13px}
+.nav nav{display:flex;gap:24px;font-size:14.5px;color:var(--muted);margin-left:12px}
+.nav nav a:hover{color:var(--ink)}
+.nav .sp{flex:1}
+.iconbtn{height:42px;min-width:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;transition:background .2s,border-color .2s}
+.iconbtn:hover{background:var(--paper);border-color:#c5c0b6}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;display:inline-grid;place-items:center;font-weight:600}
+.badge.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+@media(max-width:900px){.nav nav{display:none}}
+@media(max-width:520px){.wrap{padding:0 18px}.nav{gap:10px}.nav .logo{font-size:17px;white-space:nowrap}.iconbtn{padding:0 10px}.vctl .mono{display:none}.details{padding:26px 20px}.details h2{font-size:30px}.hero .facts{gap:20px}.tray>.mono{display:none}.tray{padding-left:8px;gap:8px}.tray .slot{width:48px}}
+
+/* hero */
+.hero{position:relative;height:230vh}
+.hero .stick{position:sticky;top:70px;height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:700}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:470px;margin:22px 0 30px}
+.btn{height:50px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#26282b}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#ec4310}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .stage{position:relative}
+.hero .stage svg{width:100%;height:auto;overflow:visible}
+.hero .hint{position:absolute;left:0;bottom:-6px;display:flex;align-items:center;gap:12px;color:var(--muted)}
+.hero .meter{width:140px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.hero .meter i{display:block;height:100%;width:calc(var(--e,0) * 100%);background:var(--accent)}
+.hero .facts{display:flex;gap:28px;margin-top:40px}
+.hero .facts b{display:block;font-size:26px;letter-spacing:-.02em}
+.hero .facts small{color:var(--muted);font-size:13px}
+@media(max-width:900px){.hero{height:auto}.hero .stick{position:relative;top:0;height:auto;grid-template-columns:1fr;padding-top:48px;padding-bottom:56px}.hero .hint{display:none}}
+
+/* brand marquee */
+.brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden}
+.brands .track{display:flex;gap:10px;padding:16px 0;width:max-content;animation:marq 40s linear infinite}
+.brands:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.brands button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;transition:.2s}
+.brands button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.brands .track{animation:none;flex-wrap:wrap;width:auto;padding:16px 28px}}
+
+/* shop */
+section.block{padding:88px 0}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sechead h2{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-height:1}
+.sechead p{color:var(--muted);max-width:440px}
+.shop{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}
+@media(max-width:960px){.shop{grid-template-columns:1fr}}
+aside.filters{position:sticky;top:94px;display:grid;gap:26px}
+@media(max-width:960px){aside.filters{position:static}}
+.search{position:relative}
+.search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:0 16px 0 42px;font-size:15px}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{position:absolute;left:14px;top:15px}
+.fgroup h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:10px;display:flex;justify-content:space-between}
+.fgroup h4 button{color:var(--accent);font-size:11.5px;text-transform:none;letter-spacing:0}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;display:inline-flex;gap:6px;align-items:center;transition:.15s;background:var(--paper)}
+.opt small{color:var(--muted);font-family:var(--mono);font-size:11px}
+.opt:hover{border-color:#bdb7ac}
+.opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.on small{color:#a9abaf}
+.opt[disabled]{opacity:.35;pointer-events:none}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rangeval{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
+.toggle{display:flex;align-items:center;justify-content:space-between;font-size:14px;cursor:pointer}
+.toggle input{appearance:none;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:.2s}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s var(--ease)}
+.toggle input:checked{background:var(--accent)}
+.toggle input:checked::after{left:21px}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.toolbar .count{font-size:14px;color:var(--muted)}
+.toolbar .count b{color:var(--ink)}
+.toolbar select{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:14px}
+.active{display:flex;gap:6px;flex-wrap:wrap}
+.active button{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s;cursor:pointer;animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(17,18,20,.28);border-color:#c9c4ba}
+.card .well{position:relative;aspect-ratio:5/3.4;background:var(--well);display:grid;place-items:center;overflow:hidden}
+.card .well::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(17,18,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,18,20,.05) 1px,transparent 1px);background-size:22px 22px}
+.card .well svg{position:relative;width:82%;height:auto;transition:transform .5s var(--ease)}
+.card .well svg.compact{width:66%}
+.card:hover .well svg{transform:translateX(5px) rotate(-1.5deg)}
+.tags{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.tag.hot{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tag.low{color:#a3420f}
+.cmpchk{position:absolute;top:10px;right:10px;height:30px;padding:0 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;gap:6px;opacity:0;transition:.2s}
+.card:hover .cmpchk,.cmpchk.on{opacity:1}
+.cmpchk.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .make{color:var(--muted)}
+.card h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.card .spec{font-size:13px;color:var(--muted)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.price small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;margin-right:3px}
+.add{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
+.add:hover{background:var(--accent);transform:rotate(90deg)}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* how buying works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:13px}
+.step h3{font-size:20px;margin:16px 0 8px;letter-spacing:-.01em}
+.step p{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(17,18,20,.45);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:22px;letter-spacing:-.02em}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.x:hover{background:var(--bg)}
+.dbody{flex:1;overflow:auto;padding:12px 24px}
+.line{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .th{background:var(--well);border-radius:10px;padding:8px}
+.line .th svg{width:100%;height:auto;display:block}
+.line h4{font-size:15px;line-height:1.25}
+.line small{color:var(--muted);font-size:12.5px;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:20px;text-align:center;font-size:13px}
+.line .rm{font-size:12px;color:var(--muted);text-decoration:underline;margin-top:6px}
+.dfoot{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sum{display:flex;justify-content:space-between;font-size:15px}
+.sum.big{font-size:20px;font-weight:700}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* product sheet */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;pointer-events:none}
+.sheet .panel{align-items:start;width:min(1160px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--paper);border-radius:24px;display:grid;grid-template-columns:1.25fr 1fr;opacity:0;transform:translateY(30px) scale(.98);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
+.sheet.on .panel{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:900px){.sheet{padding:0}.sheet .panel{grid-template-columns:1fr;max-height:100vh;border-radius:0;height:100%}}
+.viewer{background:var(--well);position:sticky;top:0;padding:28px;display:flex;flex-direction:column;height:min(760px,calc(100vh - 48px))}
+@media(max-width:900px){.viewer{position:relative;height:auto;min-height:440px}}
+.viewer::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(17,18,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,18,20,.05) 1px,transparent 1px);background-size:28px 28px}
+.viewer>*{position:relative}
+.viewer .art{flex:1;display:grid;place-items:center;cursor:grab;touch-action:pan-y}
+.viewer .art svg{width:100%;height:auto;overflow:visible;transition:--e .9s var(--ease)}
+.viewer .art.drag svg{transition:none}
+.vctl{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px}
+.vctl input{flex:1}
+.vctl .btn{height:40px;padding:0 16px;font-size:13.5px}
+.vtop{display:flex;justify-content:space-between;align-items:center}
+.details{padding:34px 34px 30px;display:flex;flex-direction:column;gap:18px}
+.details h2{font-size:38px;letter-spacing:-.03em;line-height:1.02}
+.details .desc{color:var(--muted)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:13px;transition:.15s}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.sw.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+table.specs{width:100%;border-collapse:collapse;font-size:14px}
+table.specs td{padding:9px 0;border-bottom:1px solid var(--line)}
+table.specs td:first-child{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;width:42%}
+.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stock{display:inline-flex;align-items:center;gap:8px;font-size:13.5px}
+.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,122,77,.15)}
+.stock.low::before{background:#d97706;box-shadow:0 0 0 4px rgba(217,119,6,.15)}
+
+/* compare tray + table */
+.tray{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,140%);transition:transform .45s var(--ease);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.4)}
+.tray.on{transform:translate(-50%,0)}
+.tray .slots{display:flex;gap:6px}
+.tray .slot{width:58px;height:38px;border-radius:10px;background:#26282b;display:grid;place-items:center;position:relative}
+.tray .slot svg{width:48px;height:auto}
+.tray .slot button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--ink);font-size:11px;line-height:1}
+.tray .btn{height:40px;font-size:13.5px}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;pointer-events:none}
+.modal .panel{background:var(--paper);border-radius:24px;width:min(980px,100%);max-height:calc(100vh - 48px);overflow:auto;opacity:0;transform:translateY(24px);transition:.4s var(--ease);pointer-events:none}
+.modal.on .panel{opacity:1;transform:none;pointer-events:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.cmp th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;width:160px}
+.cmp td.best{color:var(--accent);font-weight:700}
+.cmp td.best::after{content:" ★";font-size:11px}
+.cmp .head svg{width:100%;max-width:200px;height:auto;background:var(--well);border-radius:12px;padding:10px}
+
+/* checkout */
+.co{padding:30px 34px 34px}
+.progress{display:flex;gap:8px;margin:18px 0 26px}
+.progress div{flex:1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.progress div::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.progress div.done::after{transform:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields .full{grid-column:1/-1}
+@media(max-width:620px){.fields{grid-template-columns:1fr}}
+.fl{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.fl input,.fl select{height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:15px;color:var(--ink)}
+.fl input:focus,.fl select:focus{outline:none;border-color:var(--ink)}
+.fl.bad input,.fl.bad select{border-color:#d43b0b;background:#fff6f2}
+.fl .err{color:#c2370a;font-size:12px;min-height:0}
+.verify{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14px;margin-top:6px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cobtns{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.done{text-align:center;padding:20px 0}
+.done .tick{width:74px;height:74px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.code{font-family:var(--mono);font-size:22px;letter-spacing:.12em;background:var(--bg);display:inline-block;padding:10px 18px;border-radius:10px;margin:14px 0}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:200;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;transition:opacity .5s,visibility .5s}
+#gate.off{opacity:0;visibility:hidden}
+#gate .box{max-width:480px;text-align:center}
+#gate .logo{justify-content:center;margin-bottom:28px}
+#gate .logo i{background:var(--accent);color:#fff}
+#gate h2{font-size:40px;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+#gate p{color:#a9abaf;margin-bottom:28px}
+#gate .row{display:flex;gap:10px;justify-content:center}
+#gate .btn-line{border-color:#55585c;color:#fff}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:300;animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="box">
+    <div class="logo"><i>FA</i>Faulad Arms</div>
+    <h2 id="gateTitle">Adults with a valid arms licence only.</h2>
+    <p>This site shows firearms for sale to licence holders in Pakistan. You must be 18 or older to continue.</p>
+    <div class="row">
+      <button class="btn btn-accent" id="enter">I am 18 or older</button>
+      <a class="btn btn-line" href="https://www.google.com">Leave</a>
+    </div>
+  </div>
+</div>
+
+<div class="concept"><b>Concept.</b> A website idea for a licensed dealer. "Faulad Arms" is a placeholder name, prices and stock are made up, illustrations are drawings, and nothing is sold or sent.</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><i>FA</i>Faulad Arms</a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#shop" data-type="Striker">Striker</a>
+      <a href="#shop" data-type="Hammer">Hammer</a>
+      <a href="#shop" data-type="1911">1911</a>
+      <a href="#buying">How buying works</a>
+    </nav>
+    <span class="sp"></span>
+    <button class="iconbtn" id="openCompare" aria-label="Compare">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg>
+      <span class="badge" id="cmpCount">0</span>
+    </button>
+    <button class="iconbtn" id="openCart" aria-label="Reservation bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wrap stick">
+    <div>
+      <div class="mono" style="color:var(--accent);margin-bottom:18px">Licensed dealer · Lahore · Karachi · Islamabad</div>
+      <h1>Every pistol worth owning. <span>Stripped down</span> to the details.</h1>
+      <p class="lead">Glock, SIG Sauer, Beretta, Canik, Zigana, Tisas, Norinco and classic 1911s. Browse, compare and reserve online, then collect in store with your licence.</p>
+      <div class="row">
+        <a href="#shop" class="btn btn-ink">Shop pistols →</a>
+        <a href="#buying" class="btn btn-line">How buying works</a>
+      </div>
+      <div class="facts">
+        <div><b id="factCount">0</b><small>Models in stock</small></div>
+        <div><b>7</b><small>Makers</small></div>
+        <div><b>100%</b><small>Licence-verified</small></div>
+      </div>
+    </div>
+    <div class="stage">
+      <svg id="heroArt" viewBox="-10 -60 470 390" aria-label="Pistol illustration that comes apart as you scroll" role="img"></svg>
+      <div class="hint mono"><span>Scroll to field-strip</span><span class="meter"><i></i></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="brands" aria-label="Shop by maker"><div class="track" id="brandTrack"></div></div>
+
+<section class="block" id="shop">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>The catalogue</h2>
+      <p>Filter by maker, action, calibre and size. Tap any pistol to strip it down, change the finish, or add it to a side-by-side comparison.</p>
+    </div>
+    <div class="shop">
+      <aside class="filters" id="filters">
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6c6f73" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search Glock 19, 1911, Canik…" autocomplete="off">
+        </label>
+        <div class="fgroup"><h4>Maker <button data-clear="make">Clear</button></h4><div class="opts" id="f-make"></div></div>
+        <div class="fgroup"><h4>Action <button data-clear="type">Clear</button></h4><div class="opts" id="f-type"></div></div>
+        <div class="fgroup"><h4>Calibre <button data-clear="cal">Clear</button></h4><div class="opts" id="f-cal"></div></div>
+        <div class="fgroup"><h4>Size <button data-clear="size">Clear</button></h4><div class="opts" id="f-size"></div></div>
+        <div class="fgroup"><h4>Max price</h4>
+          <input type="range" id="maxp" min="150000" max="1300000" step="25000">
+          <div class="rangeval"><span>PKR 150K</span><span id="maxpv"></span></div>
+        </div>
+        <label class="toggle">In stock now <input type="checkbox" id="stockOnly"></label>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <div class="count" id="count"></div>
+          <div class="active" id="activeChips"></div>
+          <select id="sort" aria-label="Sort">
+            <option value="feat">Featured</option>
+            <option value="plh">Price: low to high</option>
+            <option value="phl">Price: high to low</option>
+            <option value="cap">Capacity: most rounds</option>
+            <option value="wt">Weight: lightest</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="buying" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>How buying works</h2>
+      <p>Online you reserve; in store you buy. Every sale is checked against a valid licence.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Reserve online</h3><p>Add pistols to your bag and reserve them with no payment. We hold them for 72 hours.</p></div>
+      <div class="step"><h3>Share your licence</h3><p>Enter your arms licence details so our team can check it covers the weapon before you visit.</p></div>
+      <div class="step"><h3>Visit the store</h3><p>Bring your original licence and CNIC. We inspect the pistol with you and complete the entry.</p></div>
+      <div class="step"><h3>Collect and register</h3><p>Pay in store and leave with your pistol, recorded on your licence as the law requires.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Faulad Arms is a placeholder name for a website concept. Not a real store.</span>
+    <span>Maker names belong to their owners. Illustrations are original drawings, not product photos.</span>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cart" aria-label="Reservation bag">
+  <div class="dhead"><h3>Reservation bag</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot">
+    <div class="sum"><span>Subtotal</span><span id="sub"></span></div>
+    <div class="sum"><span>Due online</span><span>PKR 0</span></div>
+    <button class="btn btn-accent" id="checkout" style="justify-content:center">Reserve with my licence →</button>
+    <p class="note">No payment online. You pay in store after your licence is checked.</p>
+  </div>
+</aside>
+
+<div class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="panel" id="sheetPanel"></div></div>
+
+<div class="tray" id="tray">
+  <span class="mono">Compare</span>
+  <div class="slots" id="slots"></div>
+  <button class="btn btn-accent" id="cmpGo">Compare</button>
+</div>
+
+<div class="modal" id="cmpModal" role="dialog" aria-modal="true"><div class="panel" id="cmpPanel"></div></div>
+<div class="modal" id="coModal" role="dialog" aria-modal="true"><div class="panel" id="coPanel" style="width:min(640px,100%)"></div></div>
+
+<script src="art.js"></script>
+<script>
+(() => {
+const P = [
+  // id, make, model, type, cal, cap, barrel mm, weight g, size, price PKR, stock, finishes, art, tag, blurb
+  ["g17","Glock","17 Gen5","Striker","9×19",17,114,625,"Full",985000,6,["black","fde"],{},"","The full-size original. Flat-faced trigger, nDLC finish and the ambidextrous slide stop of the Gen5."],
+  ["g19","Glock","19 Gen5","Striker","9×19",15,102,600,"Compact",945000,9,["black","fde","od"],{},"Bestseller","The compact everyone measures against. Carries well, shoots like a bigger gun."],
+  ["g43x","Glock","43X","Striker","9×19",10,87,465,"Subcompact",820000,3,["black","twotone"],{},"","Slim single-stack frame with a full grip. An easy everyday carry."],
+  ["g45","Glock","45","Striker","9×19",17,102,615,"Compact",1010000,0,["black","fde"],{},"","Full-length grip with the compact slide. Built for duty use."],
+  ["p320","SIG Sauer","P320 M17","Striker","9×19",17,119,833,"Full",1180000,2,["fde","black"],{optic:true},"New","Modular fire-control unit, optic-ready slide and a coyote finish."],
+  ["p365","SIG Sauer","P365","Striker","9×19",10,79,500,"Subcompact",890000,5,["black","fde"],{},"","Micro-compact that still takes ten rounds. Remarkably small."],
+  ["p226","SIG Sauer","P226 Legion","Hammer","9×19",15,112,964,"Full",1250000,1,["black"],{hammer:true},"","A classic metal-frame service pistol with an enhanced trigger and grip."],
+  ["b92","Beretta","92FS","Hammer","9×19",15,125,950,"Full",720000,4,["black","stainless"],{openTop:true,hammer:true,noRail:true,grip:"#2b2b2b"},"","The open-slide icon. Smooth, accurate and famously reliable."],
+  ["m9a3","Beretta","M9A3","Hammer","9×19",17,130,920,"Full",860000,2,["fde"],{openTop:true,hammer:true},"","Modernised 92 with a rail, thinner grip and a sand finish."],
+  ["apx","Beretta","APX A1","Striker","9×19",17,108,800,"Full",640000,7,["black","od"],{},"","Beretta's striker pistol, with deep slide serrations and a modular grip."],
+  ["px4","Beretta","PX4 Storm","Hammer","9×19",17,102,785,"Compact",690000,3,["black"],{hammer:true},"","Rotating barrel design that softens recoil. Soft shooting and compact."],
+  ["tp9sf","Canik","TP9SF Elite","Striker","9×19",15,105,725,"Compact",420000,11,["black","twotone"],{cuts:true},"Value","A crisp trigger at a fair price. Hard to beat for the money."],
+  ["mete","Canik","METE SFT","Striker","9×19",18,114,780,"Full",465000,8,["black","fde"],{cuts:true,optic:true},"","Canik's newest full-size, with an excellent flat trigger and optic cut."],
+  ["rival","Canik","TP9 Rival","Striker","9×19",18,127,790,"Full",560000,2,["twotone","black"],{cuts:true,optic:true},"","Competition-ready straight from the box. Lightened slide and long sight radius."],
+  ["ziganaf","Zigana","F","Hammer","9×19",15,115,920,"Full",285000,10,["black","twotone"],{hammer:true},"Value","Rugged Turkish service pistol. Built to take punishment."],
+  ["ziganak","Zigana","K","Hammer","9×19",15,100,840,"Compact",275000,6,["black"],{hammer:true},"","The compact Zigana. Same toughness, shorter slide."],
+  ["ziganat","Zigana","T","Hammer","9×19",17,125,960,"Full",315000,4,["black","stainless"],{hammer:true},"","Target-length slide and barrel, for a longer sight radius."],
+  ["px9","Tisas","PX-9 Gen3","Striker","9×19",18,104,740,"Full",345000,7,["black","od"],{optic:true},"","Optic-ready, 18 rounds, and a trigger that punches above its price."],
+  ["t1911","Tisas","1911 A1 US Army",  "1911",".45 ACP",7,127,1100,"Full",340000,5,["parkerized"],{style:"1911",hammer:true,noRail:true,grip:"#6b3f22"},"","A faithful GI-pattern 1911 in parkerised steel with walnut grips."],
+  ["tb9r","Tisas","1911 Duty B9R","1911","9×19",9,127,1150,"Full",365000,3,["black"],{style:"1911",hammer:true,grip:"#2b2b2b"},"","Railed 1911 in 9mm. Modern sights, beavertail and an extended safety."],
+  ["np29","Norinco","NP-29","1911",".45 ACP",7,127,1100,"Full",255000,6,["black"],{style:"1911",hammer:true,noRail:true,grip:"#3a2a1f"},"Value","An affordable all-steel 1911 in .45."],
+  ["np22","Norinco","NP-22","Hammer","9×19",15,112,950,"Full",235000,9,["black"],{hammer:true},"","A sturdy metal-frame service pistol and a long-time favourite in Pakistan."],
+  ["np34","Norinco","NP-34","Hammer","9×19",13,98,880,"Compact",225000,4,["black"],{hammer:true},"","The compact NP. Same build, easier to carry."],
+  ["cf98","Norinco","CF98","Hammer","9×19",15,106,760,"Compact",165000,12,["black"],{hammer:true},"Value","Polymer-frame budget pistol that just keeps working."],
+  ["s1911","Tisas","1911 Stingray","1911",".45 ACP",8,127,1130,"Full",395000,0,["stainless"],{style:"1911",hammer:true,noRail:true,grip:"#1e1e1e"},"","Stainless 1911 with modern grips and sights."]
+].map(([id,make,model,type,cal,cap,barrel,weight,size,price,stock,finishes,art,tag,blurb],i) => ({id,make,model,type,cal,cap,barrel,weight,size,price,stock,finishes,art,tag,blurb,i}));
+const byId = Object.fromEntries(P.map(p=>[p.id,p]));
+const MAKES = ["Glock","SIG Sauer","Beretta","Canik","Zigana","Tisas","Norinco"];
+const fmt = n => "PKR " + n.toLocaleString("en-PK");
+const k = n => n >= 1e6 ? (n/1e6).toFixed(2).replace(/0$/,"") + "M" : Math.round(n/1000) + "K";
+const $ = s => document.querySelector(s);
+const art = (p, fin, cls="") => `<svg class="${cls}" viewBox="0 0 400 240" role="img" aria-label="Illustration of the ${p.make} ${p.model}">${FA.pistol(p.art, fin || p.finishes[0])}</svg>`;
+const store = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)) };
+
+/* gate */
+const gate = $("#gate");
+if (store.get("fa18")) gate.classList.add("off");
+$("#enter").onclick = () => { store.set("fa18", 1); gate.classList.add("off"); };
+
+/* hero: scroll-linked field strip */
+const heroArt = $("#heroArt");
+heroArt.innerHTML = FA.pistol({hammer:false}, "black") + FA.LABELS;
+$("#factCount").textContent = P.filter(p=>p.stock).length;
+const hero = $("#hero");
+function heroScroll(){
+  const r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight;
+  let e = span > 0 ? Math.min(1, Math.max(0, (-r.top) / (span * .6))) : 0;
+  if (innerWidth <= 900) e = .0;
+  hero.style.setProperty("--e", e.toFixed(3));
+}
+addEventListener("scroll", heroScroll, {passive:true}); heroScroll();
+if (innerWidth <= 900) { // no scroll stage on phones: loop the strip instead
+  let on = false; setInterval(()=>{ on=!on; heroArt.style.transition="--e 1s cubic-bezier(.65,0,.35,1)"; hero.style.setProperty("--e", on?1:0); }, 2200);
+}
+
+/* brands marquee */
+const bt = MAKES.concat(["1911"]).map(m=>`<button data-brand="${m}">${m}</button>`).join("");
+$("#brandTrack").innerHTML = bt + bt;
+$("#brandTrack").onclick = e => {
+  const b = e.target.closest("[data-brand]"); if(!b) return;
+  resetFilters(); const v=b.dataset.brand;
+  if (v==="1911") F.type.add("1911"); else F.make.add(v);
+  render(); $("#shop").scrollIntoView();
+};
+document.querySelectorAll("nav [data-type]").forEach(a => a.onclick = () => { resetFilters(); F.type.add(a.dataset.type); render(); });
+
+/* filters */
+const F = { q:"", make:new Set(), type:new Set(), cal:new Set(), size:new Set(), max:1300000, stock:false };
+const DIMS = { make:MAKES, type:["Striker","Hammer","1911"], cal:["9×19",".45 ACP"], size:["Full","Compact","Subcompact"] };
+function resetFilters(){ F.q=""; $("#q").value=""; ["make","type","cal","size"].forEach(d=>F[d].clear()); F.max=1300000; $("#maxp").value=F.max; F.stock=false; $("#stockOnly").checked=false; }
+function matches(p, skip){
+  if (F.q){ const t=(p.make+" "+p.model+" "+p.type+" "+p.cal).toLowerCase(); if(!F.q.toLowerCase().split(/\s+/).every(w=>t.includes(w))) return false; }
+  for (const d of ["make","type","cal","size"]) if (d!==skip && F[d].size && !F[d].has(p[d])) return false;
+  if (p.price > F.max) return false;
+  if (F.stock && !p.stock) return false;
+  return true;
+}
+function renderFilters(){
+  for (const d in DIMS){
+    $("#f-"+d).innerHTML = DIMS[d].map(v => {
+      const n = P.filter(p => p[d]===v && matches(p,d)).length;
+      return `<button class="opt ${F[d].has(v)?"on":""}" data-d="${d}" data-v="${v}" ${!n && !F[d].has(v)?"disabled":""}>${v}<small>${n}</small></button>`;
+    }).join("");
+  }
+  $("#maxpv").textContent = "PKR " + k(F.max);
+  const chips = [];
+  for (const d of ["make","type","cal","size"]) F[d].forEach(v=>chips.push(`<button data-d="${d}" data-v="${v}">${v} ×</button>`));
+  if (F.stock) chips.push(`<button data-stock>In stock ×</button>`);
+  $("#activeChips").innerHTML = chips.join("");
+}
+$("#filters").addEventListener("click", e => {
+  const o = e.target.closest(".opt"); const c = e.target.closest("[data-clear]");
+  if (o){ const s=F[o.dataset.d]; s.has(o.dataset.v)?s.delete(o.dataset.v):s.add(o.dataset.v); render(); }
+  if (c){ F[c.dataset.clear].clear(); render(); }
+});
+$("#activeChips").onclick = e => { const b=e.target.closest("button"); if(!b) return; if(b.dataset.stock!==undefined){F.stock=false;$("#stockOnly").checked=false;} else F[b.dataset.d].delete(b.dataset.v); render(); };
+$("#q").oninput = e => { F.q = e.target.value.trim(); render(); };
+$("#maxp").value = F.max; $("#maxp").oninput = e => { F.max = +e.target.value; render(); };
+$("#stockOnly").onchange = e => { F.stock = e.target.checked; render(); };
+$("#sort").onchange = render;
+
+const SORTS = { feat:(a,b)=>a.i-b.i, plh:(a,b)=>a.price-b.price, phl:(a,b)=>b.price-a.price, cap:(a,b)=>b.cap-a.cap||a.price-b.price, wt:(a,b)=>a.weight-b.weight };
+function render(){
+  renderFilters();
+  const list = P.filter(p=>matches(p)).sort(SORTS[$("#sort").value]);
+  $("#count").innerHTML = `<b>${list.length}</b> of ${P.length} pistols`;
+  $("#grid").innerHTML = list.length ? list.map((p,n) => `
+    <article class="card" data-id="${p.id}" style="animation-delay:${Math.min(n,12)*35}ms" tabindex="0" aria-label="${p.make} ${p.model}">
+      <div class="well">
+        <div class="tags">${p.tag?`<span class="tag hot">${p.tag}</span>`:""}${!p.stock?`<span class="tag">Pre-order</span>`:p.stock<=2?`<span class="tag low">Only ${p.stock} left</span>`:""}</div>
+        <button class="cmpchk ${C.includes(p.id)?"on":""}" data-cmp="${p.id}">${C.includes(p.id)?"✓ Comparing":"+ Compare"}</button>
+        ${art(p, null, p.size==="Subcompact"?"compact":"")}
+      </div>
+      <div class="info">
+        <span class="make mono">${p.make}</span>
+        <h3>${p.model}</h3>
+        <span class="spec">${p.type} · ${p.cal} · ${p.cap} rounds</span>
+        <div class="foot"><span class="price"><small>PKR</small>${p.price.toLocaleString("en-PK")}</span>
+          <button class="add" data-add="${p.id}" aria-label="Add ${p.make} ${p.model} to bag">+</button></div>
+      </div>
+    </article>`).join("")
+    : `<div class="empty"><p>No pistols match these filters.</p><br><button class="btn btn-line" id="resetAll">Reset filters</button></div>`;
+  const r = $("#resetAll"); if (r) r.onclick = () => { resetFilters(); render(); };
+}
+$("#grid").addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"), c = e.target.closest("[data-cmp]"), card = e.target.closest(".card");
+  if (a){ addToCart(a.dataset.add); return; }
+  if (c){ toggleCompare(c.dataset.cmp); return; }
+  if (card) location.hash = "#/p/" + card.dataset.id;
+});
+$("#grid").addEventListener("keydown", e => { const card=e.target.closest(".card"); if(card && e.key==="Enter" && e.target===card) location.hash="#/p/"+card.dataset.id; });
+
+/* overlays */
+const scrim = $("#scrim");
+function openLayer(el){ el.classList.add("on"); scrim.classList.add("on"); document.body.classList.add("lock"); }
+function closeAll(){
+  document.querySelectorAll(".drawer.on,.sheet.on,.modal.on").forEach(x=>x.classList.remove("on"));
+  scrim.classList.remove("on"); document.body.classList.remove("lock");
+  if (location.hash.startsWith("#/p/")) history.replaceState(null,"","#shop");
+}
+scrim.onclick = closeAll;
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeAll(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeAll(); });
+[$("#sheet"),$("#cmpModal"),$("#coModal")].forEach(m => m.addEventListener("click", e => { if (e.target===m) closeAll(); }));
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+function bump(el){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+
+/* cart */
+let cart = store.get("faCart", []).filter(l=>byId[l.id]);
+function addToCart(id, fin, q=1){
+  const p = byId[id]; fin = fin || p.finishes[0];
+  const l = cart.find(l=>l.id===id && l.fin===fin);
+  if (l) l.qty = Math.min(3, l.qty + q); else cart.push({id,fin,qty:q});
+  saveCart(); bump($("#cartCount")); toast(`${p.make} ${p.model} added to your bag`);
+}
+function saveCart(){ store.set("faCart", cart); renderCart(); }
+function renderCart(){
+  const n = cart.reduce((s,l)=>s+l.qty,0);
+  $("#cartCount").textContent = n;
+  $("#cartBody").innerHTML = cart.length ? cart.map((l,i)=>{ const p=byId[l.id]; return `
+    <div class="line">
+      <div class="th">${art(p,l.fin)}</div>
+      <div><h4>${p.make} ${p.model}</h4><small>${FA.FINISHES[l.fin].label} · ${p.cal}</small>
+        <div class="qty"><button data-q="${i}" data-dq="-1" aria-label="Fewer">−</button><span>${l.qty}</span><button data-q="${i}" data-dq="1" aria-label="More">+</button></div>
+        <div><button class="rm" data-rm="${i}">Remove</button></div></div>
+      <b style="font-size:14px">${fmt(p.price*l.qty)}</b>
+    </div>`;}).join("") : `<div class="empty" style="margin-top:20px">Your bag is empty.<br>Add a pistol to reserve it.</div>`;
+  $("#sub").textContent = fmt(cart.reduce((s,l)=>s+byId[l.id].price*l.qty,0));
+  $("#checkout").disabled = !cart.length;
+}
+$("#cartBody").onclick = e => {
+  const q=e.target.closest("[data-q]"), r=e.target.closest("[data-rm]");
+  if (q){ const l=cart[q.dataset.q]; l.qty=Math.max(1,Math.min(3,l.qty+ +q.dataset.dq)); if(l.qty===3 && +q.dataset.dq>0) toast("Up to 3 of one model per reservation"); saveCart(); }
+  if (r){ cart.splice(+r.dataset.rm,1); saveCart(); }
+};
+$("#openCart").onclick = () => openLayer($("#cart"));
+
+/* compare */
+let C = store.get("faCmp", []).filter(id=>byId[id]);
+function toggleCompare(id){
+  if (C.includes(id)) C = C.filter(x=>x!==id);
+  else { if (C.length>=3){ toast("Compare up to 3 pistols at a time"); return; } C.push(id); }
+  store.set("faCmp", C); renderCompare(); render(); if(location.hash.startsWith("#/p/")) openProduct(location.hash.slice(4), true);
+}
+function renderCompare(){
+  $("#cmpCount").textContent = C.length;
+  $("#tray").classList.toggle("on", C.length>0);
+  $("#slots").innerHTML = [0,1,2].map(i => C[i] ? `<div class="slot">${FA && `<svg viewBox="0 0 400 240">${FA.pistol(byId[C[i]].art,"stainless")}</svg>`}<button data-uncmp="${C[i]}" aria-label="Remove">×</button></div>` : `<div class="slot"></div>`).join("");
+  $("#cmpGo").disabled = C.length<2;
+}
+$("#slots").onclick = e => { const b=e.target.closest("[data-uncmp]"); if(b) toggleCompare(b.dataset.uncmp); };
+function openCompare(){
+  if (C.length<2){ toast("Pick at least 2 pistols to compare"); return; }
+  const ps = C.map(id=>byId[id]);
+  const best = (key, dir) => { const vals=ps.map(p=>p[key]); const b=dir>0?Math.max(...vals):Math.min(...vals); return v=>v===b && vals.filter(x=>x===b).length<ps.length; };
+  const rows = [
+    ["Price", "price", -1, v=>fmt(v)], ["Capacity","cap",1,v=>v+" rounds"], ["Weight","weight",-1,v=>v+" g"],
+    ["Barrel","barrel",1,v=>v+" mm"], ["Action","type",0], ["Calibre","cal",0], ["Size","size",0], ["Maker","make",0]
+  ];
+  $("#cmpPanel").innerHTML = `
+    <div class="dhead"><h3>Side by side</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div style="overflow:auto"><table class="cmp">
+      <tr class="head"><th></th>${ps.map(p=>`<td>${art(p)}<div style="margin-top:10px;font-weight:600">${p.make} ${p.model}</div></td>`).join("")}</tr>
+      ${rows.map(([lab,key,dir,f])=>{ const isB = dir? best(key,dir):()=>false; return `<tr><th>${lab}</th>${ps.map(p=>`<td class="${isB(p[key])?"best":""}">${f?f(p[key]):p[key]}</td>`).join("")}</tr>`; }).join("")}
+      <tr><th></th>${ps.map(p=>`<td><button class="btn btn-ink" style="height:40px;font-size:13.5px" data-add2="${p.id}">Add to bag</button></td>`).join("")}</tr>
+    </table></div>
+    <p class="note" style="padding:14px 24px 22px">★ marks the best value in each row. Specs are indicative; confirm with the maker.</p>`;
+  openLayer($("#cmpModal"));
+}
+$("#cmpPanel").onclick = e => { const b=e.target.closest("[data-add2]"); if(b) addToCart(b.dataset.add2); };
+$("#cmpGo").onclick = openCompare; $("#openCompare").onclick = openCompare;
+
+/* product sheet */
+let cur = null;
+function openProduct(id, keep){
+  const p = byId[id]; if (!p) return;
+  const fin = keep && cur && cur.id===id ? cur.fin : p.finishes[0];
+  cur = {id, fin};
+  const related = P.filter(x=>x.id!==id && (x.make===p.make || x.size===p.size)).slice(0,3);
+  $("#sheetPanel").innerHTML = `
+    <div class="viewer">
+      <div class="vtop"><span class="mono" style="color:var(--muted)">Drag the pistol or use the slider</span><button class="x" data-close aria-label="Close">×</button></div>
+      <div class="art" id="vArt"><svg id="vSvg" viewBox="-10 -60 470 390">${FA.pistol(p.art, fin)}${FA.LABELS}</svg></div>
+      <div class="vctl"><span class="mono">Assembled</span><input type="range" id="eSlide" min="0" max="100" value="0" aria-label="Field-strip"><span class="mono">Stripped</span><button class="btn btn-ink" id="eBtn">Field-strip</button></div>
+    </div>
+    <div class="details">
+      <div><span class="mono" style="color:var(--accent)">${p.make} · ${p.type}</span>
+      <h2 style="margin-top:8px">${p.make} ${p.model}</h2></div>
+      <p class="desc">${p.blurb}</p>
+      <div><div class="mono" style="color:var(--muted);margin-bottom:10px">Finish: <span id="finLab">${FA.FINISHES[fin].label}</span></div>
+        <div class="swatches">${p.finishes.map(f=>`<button class="sw ${f===fin?"on":""}" data-fin="${f}" style="--a:${FA.FINISHES[f].slide};--b:${FA.FINISHES[f].frame}"><i></i>${FA.FINISHES[f].label}</button>`).join("")}</div></div>
+      <table class="specs">
+        <tr><td>Calibre</td><td>${p.cal}</td></tr><tr><td>Capacity</td><td>${p.cap} rounds</td></tr>
+        <tr><td>Barrel</td><td>${p.barrel} mm</td></tr><tr><td>Weight (empty)</td><td>${p.weight} g</td></tr>
+        <tr><td>Size</td><td>${p.size}</td></tr><tr><td>Licence</td><td>Non-prohibited bore (NPB)</td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="price" style="font-size:26px">${fmt(p.price)}</div>
+        <span class="stock ${p.stock<=2?"low":""}">${p.stock? (p.stock<=2?`Only ${p.stock} left in store`:`In stock · ${p.stock} available`) : "Pre-order · 2–3 weeks"}</span>
+      </div>
+      <div class="buy">
+        <button class="btn btn-accent" id="pAdd">Add to reservation bag</button>
+        <button class="btn btn-line" id="pCmp">${C.includes(id)?"✓ In compare":"Compare"}</button>
+      </div>
+      <p class="note">Indicative price and specs for this concept. Reserve now, pay in store after your licence is checked.</p>
+      ${related.length?`<div><div class="mono" style="color:var(--muted);margin:6px 0 10px">You might also like</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${related.map(r=>`<a href="#/p/${r.id}" style="background:var(--well);border-radius:12px;padding:10px;font-size:12.5px">${art(r)}<div style="margin-top:4px;font-weight:600">${r.make} ${r.model}</div></a>`).join("")}</div></div>`:""}
+    </div>`;
+  const svg = $("#vSvg"), sl = $("#eSlide"), btn = $("#eBtn"), vArt = $("#vArt");
+  const setE = (v, anim) => { vArt.classList.toggle("drag", !anim); svg.style.setProperty("--e", v); sl.value = Math.round(v*100); btn.textContent = v>.5 ? "Reassemble" : "Field-strip"; };
+  sl.oninput = () => setE(sl.value/100, false);
+  btn.onclick = () => setE(+sl.value > 50 ? 0 : 1, true);
+  let startY=null, startE=0;
+  vArt.onpointerdown = e => { startY=e.clientY; startE=sl.value/100; vArt.setPointerCapture(e.pointerId); vArt.style.cursor="grabbing"; };
+  vArt.onpointermove = e => { if(startY===null) return; setE(Math.min(1,Math.max(0,startE + (startY-e.clientY)/160)), false); };
+  vArt.onpointerup = vArt.onpointercancel = () => { startY=null; vArt.style.cursor=""; };
+  $("#sheetPanel").querySelectorAll("[data-fin]").forEach(b => b.onclick = () => {
+    cur.fin = b.dataset.fin; const e = sl.value/100;
+    svg.innerHTML = FA.pistol(p.art, cur.fin) + FA.LABELS; svg.style.setProperty("--e", e);
+    $("#finLab").textContent = FA.FINISHES[cur.fin].label;
+    $("#sheetPanel").querySelectorAll("[data-fin]").forEach(x=>x.classList.toggle("on", x===b));
+  });
+  $("#pAdd").onclick = () => addToCart(id, cur.fin);
+  $("#pCmp").onclick = () => toggleCompare(id);
+  if (!keep){ openLayer($("#sheet")); $("#sheetPanel").scrollTop = 0; setTimeout(()=>{ if(cur.id===id && +sl.value===0) setE(1,true); setTimeout(()=>{ if(cur.id===id && +sl.value===100) setE(0,true); },1300); }, 500); }
+}
+function route(){
+  const m = location.hash.match(/^#\/p\/(.+)$/);
+  if (m && byId[m[1]]) { document.querySelectorAll(".modal.on,.drawer.on").forEach(x=>x.classList.remove("on")); openProduct(m[1]); }
+  else if ($("#sheet").classList.contains("on")) { $("#sheet").classList.remove("on"); if(!document.querySelector(".drawer.on,.modal.on")){scrim.classList.remove("on");document.body.classList.remove("lock");} }
+}
+addEventListener("hashchange", route);
+
+/* checkout: reserve with licence */
+let step = 0, form = {};
+const ymd = n => { const d=new Date(Date.now()+n*864e5); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const CITIES = ["Lahore · Gulberg","Karachi · Clifton","Islamabad · F-7"];
+function coRender(){
+  const total = cart.reduce((s,l)=>s+byId[l.id].price*l.qty,0);
+  const bar = `<div class="progress">${[0,1,2].map(i=>`<div class="${i<=step?"done":""}"></div>`).join("")}</div>`;
+  const fl = (id,label,attrs="",full="") => `<label class="fl ${full}" id="w-${id}">${label}<input id="${id}" value="${(form[id]||"").replace(/"/g,"&quot;")}" ${attrs}><span class="err"></span></label>`;
+  let body = "";
+  if (step===0) body = `<h3 style="font-size:26px;letter-spacing:-.02em">Your details</h3><p class="note">Step 1 of 3 · We use these to hold your reservation.</p>${bar}
+    <div class="fields">${fl("name","Full name (as on licence)",'autocomplete="name" required',"full")}${fl("phone","Mobile number",'inputmode="tel" placeholder="03XX XXXXXXX" required')}${fl("email","Email (optional)",'type="email"')}</div>`;
+  if (step===1) body = `<h3 style="font-size:26px;letter-spacing:-.02em">Your arms licence</h3><p class="note">Step 2 of 3 · Our team checks it covers the pistol before you visit.</p>${bar}
+    <div class="fields">${fl("lic","Licence number",'required',"full")}
+      <label class="fl" id="w-auth">Issued by<select id="auth"><option value="">Choose…</option>${["Ministry of Interior (all Pakistan)","Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory"].map(a=>`<option ${form.auth===a?"selected":""}>${a}</option>`).join("")}</select><span class="err"></span></label>
+      ${fl("exp","Valid until",'type="date" required')}
+      <label class="fl full" style="flex-direction:row;display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="npb" ${form.npb?"checked":""} style="height:18px;width:18px;margin-top:2px"> My licence is for a non-prohibited bore (NPB) handgun and is in my name.</label>
+    </div><div id="vbox"></div>`;
+  if (step===2) body = `<h3 style="font-size:26px;letter-spacing:-.02em">Pickup</h3><p class="note">Step 3 of 3 · Choose where to collect. We hold your pistol for 72 hours.</p>${bar}
+    <div class="fields"><label class="fl full" id="w-city">Store<select id="city">${CITIES.map(c=>`<option ${form.city===c?"selected":""}>${c}</option>`).join("")}</select></label>
+    ${fl("date","Visit date",`type="date" min="${ymd(1)}" max="${ymd(3)}" required`,"full")}</div>
+    <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">${cart.map(l=>`<div class="sum" style="font-size:14px;margin-bottom:6px"><span>${l.qty} × ${byId[l.id].make} ${byId[l.id].model}</span><span>${fmt(byId[l.id].price*l.qty)}</span></div>`).join("")}
+    <div class="sum big" style="margin-top:10px"><span>Pay in store</span><span>${fmt(total)}</span></div></div>`;
+  if (step===3) body = `<div class="done"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h3 style="font-size:30px;letter-spacing:-.02em">Reserved.</h3><div class="code">${form.code}</div>
+    <p class="desc" style="color:var(--muted);max-width:420px;margin:0 auto">Bring this code, your original arms licence and CNIC to <b>${form.city}</b> on <b>${new Date(form.date+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</b>. In the real site, we would confirm by SMS.</p>
+    <p class="note" style="margin-top:18px">Concept demo: nothing was sent or stored on a server.</p>
+    <button class="btn btn-ink" data-close style="margin-top:22px">Done</button></div>`;
+  $("#coPanel").innerHTML = `<div class="co">${step<3?`<div style="display:flex;justify-content:flex-end;margin:-8px -10px 0 0"><button class="x" data-close aria-label="Close">×</button></div>`:""}${body}
+    ${step<3?`<div class="cobtns"><button class="btn btn-line" id="coBack" ${step===0?"style='visibility:hidden'":""}>← Back</button><button class="btn btn-accent" id="coNext">${step===2?"Confirm reservation":"Continue →"}</button></div>`:""}</div>`;
+  if (step<3){ $("#coBack").onclick = () => { save(); step--; coRender(); }; $("#coNext").onclick = next; }
+  const first = $("#coPanel input,#coPanel select"); if (first && step<3) setTimeout(()=>first.focus(),350);
+}
+function save(){ $("#coPanel").querySelectorAll("input,select").forEach(i=>form[i.id] = i.type==="checkbox"?i.checked:i.value.trim()); }
+function bad(id,msg){ const w=$("#w-"+id); if(!w) return; w.classList.add("bad"); w.querySelector(".err").textContent=msg; }
+function next(){
+  save(); $("#coPanel").querySelectorAll(".bad").forEach(w=>{w.classList.remove("bad");w.querySelector(".err").textContent="";});
+  let ok = true;
+  if (step===0){
+    if (form.name.length<3){ bad("name","Enter your full name"); ok=false; }
+    if (!/^(\+92|0)3\d{2}[\s-]?\d{7}$/.test(form.phone)){ bad("phone","Use a Pakistani mobile number, e.g. 0300 1234567"); ok=false; }
+    if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)){ bad("email","Check this email"); ok=false; }
+  }
+  if (step===1){
+    if (form.lic.length<5){ bad("lic","Enter the number printed on your licence"); ok=false; }
+    if (!form.auth){ bad("auth","Choose who issued it"); ok=false; }
+    if (!form.exp){ bad("exp","Enter the expiry date"); ok=false; }
+    else if (new Date(form.exp) < new Date()){ bad("exp","This licence has expired. Renew it before reserving."); ok=false; }
+    if (!form.npb){ toast("Please confirm the licence covers an NPB handgun"); ok=false; }
+    if (ok){
+      $("#vbox").innerHTML = `<div class="verify"><span class="spin"></span>Checking licence format and validity…</div>`;
+      $("#coNext").disabled = true;
+      setTimeout(()=>{ $("#vbox").innerHTML = `<div class="verify" style="color:var(--ok)">✓ Looks valid. Final check happens in store with your original licence.</div>`; setTimeout(()=>{ step++; coRender(); }, 900); }, 1300);
+      return;
+    }
+  }
+  if (step===2){
+    if (!form.date || form.date < ymd(1) || form.date > ymd(3)){ bad("date","Choose a visit date within the next 3 days"); ok=false; }
+    if (ok){ form.code = "FA-" + Math.random().toString(36).slice(2,6).toUpperCase() + "-" + (Date.now()%10000).toString().padStart(4,"0"); cart = []; saveCart(); }
+  }
+  if (ok){ step++; coRender(); }
+}
+$("#checkout").onclick = () => { $("#cart").classList.remove("on"); step=0; coRender(); openLayer($("#coModal")); };
+
+render(); renderCart(); renderCompare(); route();
+})();
+</script>
+</body>
+</html>
